@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a defect in the Fogless Swift SDK
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue (never paste real fgl_ API keys).
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Apple Platform & Swift Version
+    validations:
+      required: true

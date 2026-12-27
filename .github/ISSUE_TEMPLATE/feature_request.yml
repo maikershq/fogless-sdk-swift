@@ -1,0 +1,10 @@
+name: Feature Request
+description: Propose a new helper or capability for the Fogless Swift SDK
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true

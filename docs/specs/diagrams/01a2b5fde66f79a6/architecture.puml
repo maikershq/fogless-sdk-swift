@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+
+actor "iOS / macOS App" as Caller
+package "FoglessSDK (Swift Actor)" {
+  component "FoglessClient (actor)" as Client
+  component "URLSession async/await" as Http
+  component "CryptoKit Ed25519 Verifier" as Verify
+}
+
+cloud "fogless.xyz" {
+  interface "POST /api/rpc" as EpRpc
+  interface "POST /mcp (2026-07-28)" as EpMcp
+  interface "GET/POST /api/encoded/sql" as EpSql
+  interface "Public REST & /.well-known" as EpPub
+}
+
+Caller --> Client
+Client --> Http
+Client --> Verify
+Http --> EpRpc : Bearer fgl_...
+Http --> EpMcp : Bearer fgl_...
+Http --> EpSql : Bearer fgl_...
+Http --> EpPub : No key required
+@enduml
